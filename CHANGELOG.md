@@ -2,6 +2,20 @@
 
 All notable changes to RateDark are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.19.0] — 2026-12-24
+
+### Added
+
+- Native automatic updates through Joomla’s built-in extension updater.
+- The plugin manifest now registers the public update feed at `updates.xml` on the `main` branch.
+- `updates.xml` publishes the current version, GitHub release page, installable ZIP download URL, SHA-256 checksum and Joomla/PHP compatibility constraints.
+
+### Upgrade notes
+
+- Install **1.19.0** manually once: releases 1.18.0 and older do not contain an update server URL, so Joomla cannot discover updates for them automatically.
+- After 1.19.0 is installed, future releases are offered in **System → Update → Extensions** (or **Extensions → Update**) with no manual reinstall required.
+- Settings and existing customizations are preserved during updater-driven upgrades.
+
 ## [1.18.0] — 2026-12-24 · First public release
 
 ### Added
@@ -32,4 +46,5 @@ All notable changes to RateDark are documented here. The format follows [Keep a 
 - YOOtheme Pro header and offcanvas menu integration.
 - JReviews 5.x rating markup and interactive review forms.
 
+[1.19.0]: https://github.com/TommiLin/RateDark-Joomla-Dark-Mode-Plugin/releases/tag/v1.19.0
 [1.18.0]: https://github.com/TommiLin/RateDark-Joomla-Dark-Mode-Plugin/releases/tag/v1.18.0

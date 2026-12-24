@@ -39,6 +39,7 @@
 - **JReviews rating stars** — optional star enlargement in listings, separable **Green / Orange** colors for light and dark themes, theme-aware empty tiles, card/list/review-form support.
 - **Site-wide dark theme polish** — YOOtheme Pro sections, cards, forms, buttons, Community Builder templates, JReviews popups and the Google Auth card.
 - **Custom CSS field** — add your own overrides without touching plugin files.
+- **Native Joomla auto-updates** — the manifest registers an update server, so future releases are offered in Joomla’s extension updater.
 - **No core file changes** — assets are injected on `onBeforeCompileHead`; the choice is stored in `localStorage`.
 - **Localized** — English (`en-GB`), Russian (`ru-RU`) and Ukrainian (`uk-UA`).
 
@@ -77,7 +78,7 @@ The same color scheme is applied to the interactive stars while writing a review
 ## 📦 Installation
 
 1. Download the latest installable ZIP from the [Releases page](https://github.com/TommiLin/RateDark-Joomla-Dark-Mode-Plugin/releases/latest)  
-   (`plg_system_ratedark_1.18.0.zip`).
+   (`plg_system_ratedark_1.19.0.zip`).
 2. In Joomla Administrator go to **System → Install → Extensions → Upload Package File** and upload the ZIP.
 3. Go to **System → Plugins**, search for **System - Dark Mode** (`plg_system_ratedark`) and enable it.
 4. Open the plugin and configure the switch to your liking.
@@ -86,7 +87,27 @@ The same color scheme is applied to the interactive stars while writing a review
 
 ### Updating
 
-Install the new release ZIP over the existing plugin. Joomla uses `method="upgrade"`, so settings are preserved. Legacy saved values (`compact`, `normal`, single `rating_color`) are migrated automatically.
+#### Automatic updates (Joomla extension updater)
+
+Starting with **1.19.0**, RateDark registers its own update server from the plugin manifest:
+
+```text
+https://raw.githubusercontent.com/TommiLin/RateDark-Joomla-Dark-Mode-Plugin/main/updates.xml
+```
+
+Joomla checks this feed using the standard update system. When a new release is published:
+
+1. Open **System → Update → Extensions** (or **Extensions → Update** in Joomla 4).
+2. Click **Check for Updates**.
+3. Select **System - Dark Mode** and click **Update**.
+
+The package is downloaded from the GitHub release, verified against the published SHA-256 checksum, and installed with `method="upgrade"`. Plugin settings, the selected toggle size, menu mode and custom CSS are preserved.
+
+> **Upgrading from 1.18.0 or older:** those releases do not contain an update server URL, so Joomla cannot discover updates for them automatically. Install **1.19.0** manually once. After that, future releases are delivered through the Joomla updater without reinstalling.
+
+#### Manual update
+
+You can still install any new release ZIP over the existing plugin via **System → Install → Extensions → Upload Package File**. Legacy saved values (`compact`, `normal`, single `rating_color`) are migrated automatically.
 
 ---
 
@@ -177,8 +198,9 @@ Translation files live in [`language/`](language). Feel free to open a pull requ
 
 ## 🗒 Changelog
 
-See [CHANGELOG.md](CHANGELOG.md) for the full history. Highlights of the first public release:
+See [CHANGELOG.md](CHANGELOG.md) for the full history. Highlights of **1.19.0** and the first public release:
 
+- Native automatic updates through Joomla’s built-in extension updater (`updates.xml`).
 - Animated light/dark switch with sun/moon icons.
 - Small / Normal / Big sizes.
 - Optional pinning while scrolling (off by default).
