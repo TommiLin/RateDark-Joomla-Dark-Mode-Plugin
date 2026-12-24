@@ -1,0 +1,16 @@
+# OS / editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Packaged extension archives (published as GitHub release assets)
+dist/
+*.zip
