@@ -8,12 +8,12 @@
         <folder>system</folder>
         <client>site</client>
         <client_id>0</client_id>
-        <version>1.19.0</version>
-        <infourl title="GitHub">https://github.com/TommiLin/RateDark-Joomla-Dark-Mode-Plugin/releases/tag/v1.19.0</infourl>
+        <version>1.20.0</version>
+        <infourl title="GitHub">https://github.com/TommiLin/RateDark-Joomla-Dark-Mode-Plugin/releases/tag/v1.20.0</infourl>
         <downloads>
-            <downloadurl type="full" format="zip">https://github.com/TommiLin/RateDark-Joomla-Dark-Mode-Plugin/releases/download/v1.19.0/plg_system_ratedark_1.19.0.zip</downloadurl>
+            <downloadurl type="full" format="zip">https://github.com/TommiLin/RateDark-Joomla-Dark-Mode-Plugin/releases/download/v1.20.0/plg_system_ratedark_1.20.0.zip</downloadurl>
         </downloads>
-        <sha256>7359acf55807bda8021a299872e9cc794b4604c6eb95be039727774b9f6303a9</sha256>
+        <sha256>c31722b676ee0c2a3bff510e5429a77869b3e0f5ac2f1e47542814597609c7d0</sha256>
         <targetplatform name="joomla" version="(4\.4|5\.[0-9]+|6\.[0-9]+).*" regexp="1" />
         <php_minimum>8.0</php_minimum>
         <maintainer>TommiLin</maintainer>

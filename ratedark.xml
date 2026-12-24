@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <extension type="plugin" group="system" method="upgrade">
   <name>plg_system_ratedark</name>
-  <version>1.19.0</version>
+  <version>1.20.0</version>
   <author>TommiLin</author>
   <description>PLG_SYSTEM_RATEDARK_DESC</description>
   <namespace path="src">Ratework\Plugin\System\Ratedark</namespace>
@@ -20,45 +20,71 @@
     <language tag="en-GB">en-GB/plg_system_ratedark.ini</language>
     <language tag="en-GB">en-GB/plg_system_ratedark.sys.ini</language>
   </languages>
-  <config><fields name="params"><fieldset name="basic">
+  <config><fields name="params">
+  <fieldset name="basic">
     <field name="mode" type="list" default="auto" label="PLG_SYSTEM_RATEDARK_MODE">
-      <option value="auto">PLG_SYSTEM_RATEDARK_AUTO</option>
-      <option value="light">PLG_SYSTEM_RATEDARK_LIGHT</option>
-      <option value="dark">PLG_SYSTEM_RATEDARK_DARK</option>
+    <option value="auto">PLG_SYSTEM_RATEDARK_AUTO</option>
+    <option value="light">PLG_SYSTEM_RATEDARK_LIGHT</option>
+    <option value="dark">PLG_SYSTEM_RATEDARK_DARK</option>
+    </field>
+    <field name="color_scheme" type="list" default="classic" label="PLG_SYSTEM_RATEDARK_SCHEME" description="PLG_SYSTEM_RATEDARK_SCHEME_DESC">
+    <option value="classic">PLG_SYSTEM_RATEDARK_SCHEME_CLASSIC</option>
+    <option value="jreviews">PLG_SYSTEM_RATEDARK_SCHEME_JREVIEWS</option>
+    <option value="github">PLG_SYSTEM_RATEDARK_SCHEME_GITHUB</option>
+    <option value="dracula">PLG_SYSTEM_RATEDARK_SCHEME_DRACULA</option>
+    <option value="nord">PLG_SYSTEM_RATEDARK_SCHEME_NORD</option>
+    <option value="onedark">PLG_SYSTEM_RATEDARK_SCHEME_ONEDARK</option>
+    <option value="tokyonight">PLG_SYSTEM_RATEDARK_SCHEME_TOKYONIGHT</option>
+    <option value="catppuccin">PLG_SYSTEM_RATEDARK_SCHEME_CATPPUCCIN</option>
     </field>
     <field name="side" type="list" default="right" label="PLG_SYSTEM_RATEDARK_SIDE">
-      <option value="right">PLG_SYSTEM_RATEDARK_RIGHT</option>
-      <option value="left">PLG_SYSTEM_RATEDARK_LEFT</option>
+    <option value="right">PLG_SYSTEM_RATEDARK_RIGHT</option>
+    <option value="left">PLG_SYSTEM_RATEDARK_LEFT</option>
+    <option value="off">PLG_SYSTEM_RATEDARK_OFF</option>
     </field>
     <field name="size" type="list" default="medium" label="PLG_SYSTEM_RATEDARK_SIZE" description="PLG_SYSTEM_RATEDARK_SIZE_DESC">
-      <option value="small">PLG_SYSTEM_RATEDARK_SIZE_SMALL</option>
-      <option value="medium">PLG_SYSTEM_RATEDARK_SIZE_MEDIUM</option>
-      <option value="large">PLG_SYSTEM_RATEDARK_SIZE_LARGE</option>
+    <option value="small">PLG_SYSTEM_RATEDARK_SIZE_SMALL</option>
+    <option value="medium">PLG_SYSTEM_RATEDARK_SIZE_MEDIUM</option>
+    <option value="large">PLG_SYSTEM_RATEDARK_SIZE_LARGE</option>
     </field>
     <field name="show_on_scroll" type="list" default="0" label="PLG_SYSTEM_RATEDARK_STICKY" description="PLG_SYSTEM_RATEDARK_STICKY_DESC">
-      <option value="1">PLG_SYSTEM_RATEDARK_YES</option>
-      <option value="0">PLG_SYSTEM_RATEDARK_NO</option>
+    <option value="1">PLG_SYSTEM_RATEDARK_YES</option>
+    <option value="0">PLG_SYSTEM_RATEDARK_NO</option>
     </field>
     <field name="mobile_menu" type="list" default="item" label="PLG_SYSTEM_RATEDARK_MENU" description="PLG_SYSTEM_RATEDARK_MENU_DESC">
-      <option value="item">PLG_SYSTEM_RATEDARK_MENU_ITEM</option>
-      <option value="item_right">PLG_SYSTEM_RATEDARK_MENU_ITEM_RIGHT</option>
-      <option value="bottom">PLG_SYSTEM_RATEDARK_MENU_BOTTOM</option>
-      <option value="hide">PLG_SYSTEM_RATEDARK_MENU_HIDE</option>
-    </field>
-    <field name="enlarge" type="list" default="1" label="PLG_SYSTEM_RATEDARK_ENLARGE" description="PLG_SYSTEM_RATEDARK_ENLARGE_DESC">
-      <option value="1">PLG_SYSTEM_RATEDARK_YES</option>
-      <option value="0">PLG_SYSTEM_RATEDARK_NO</option>
-    </field>
-    <field name="rating_color_light" type="list" default="green" label="PLG_SYSTEM_RATEDARK_RATING_COLOR_LIGHT" description="PLG_SYSTEM_RATEDARK_RATING_COLOR_DESC">
-      <option value="green">PLG_SYSTEM_RATEDARK_RATING_GREEN</option>
-      <option value="orange">PLG_SYSTEM_RATEDARK_RATING_ORANGE</option>
-    </field>
-    <field name="rating_color_dark" type="list" default="green" label="PLG_SYSTEM_RATEDARK_RATING_COLOR_DARK" description="PLG_SYSTEM_RATEDARK_RATING_COLOR_DESC">
-      <option value="green">PLG_SYSTEM_RATEDARK_RATING_GREEN</option>
-      <option value="orange">PLG_SYSTEM_RATEDARK_RATING_ORANGE</option>
+    <option value="item">PLG_SYSTEM_RATEDARK_MENU_ITEM</option>
+    <option value="item_right">PLG_SYSTEM_RATEDARK_MENU_ITEM_RIGHT</option>
+    <option value="bottom">PLG_SYSTEM_RATEDARK_MENU_BOTTOM</option>
+    <option value="hide">PLG_SYSTEM_RATEDARK_MENU_HIDE</option>
     </field>
     <field name="css" type="textarea" rows="12" filter="raw" label="PLG_SYSTEM_RATEDARK_CSS"/>
-  </fieldset></fields></config>
+  </fieldset>
+  <fieldset name="jreviews" label="PLG_SYSTEM_RATEDARK_TAB_JREVIEWS">
+    <field name="buttons_variant" type="list" default="single" label="PLG_SYSTEM_RATEDARK_BUTTONS" description="PLG_SYSTEM_RATEDARK_BUTTONS_DESC">
+    <option value="single">PLG_SYSTEM_RATEDARK_BUTTONS_SINGLE</option>
+    <option value="compact">PLG_SYSTEM_RATEDARK_BUTTONS_COMPACT</option>
+    <option value="ghost">PLG_SYSTEM_RATEDARK_BUTTONS_GHOST</option>
+    <option value="grid">PLG_SYSTEM_RATEDARK_BUTTONS_GRID</option>
+    </field>
+    <field name="reply_autoclose" type="number" default="0" min="0" max="3600" step="1" filter="integer" label="PLG_SYSTEM_RATEDARK_REPLY_AUTOCLOSE" description="PLG_SYSTEM_RATEDARK_REPLY_AUTOCLOSE_DESC"/>
+    <field name="enlarge" type="list" default="1" label="PLG_SYSTEM_RATEDARK_ENLARGE" description="PLG_SYSTEM_RATEDARK_ENLARGE_DESC">
+    <option value="1">PLG_SYSTEM_RATEDARK_YES</option>
+    <option value="0">PLG_SYSTEM_RATEDARK_NO</option>
+    </field>
+    <field name="card_info_layout" type="list" default="inline" label="PLG_SYSTEM_RATEDARK_CARD_INFO" description="PLG_SYSTEM_RATEDARK_CARD_INFO_DESC">
+    <option value="inline">PLG_SYSTEM_RATEDARK_CARD_INFO_INLINE</option>
+    <option value="below">PLG_SYSTEM_RATEDARK_CARD_INFO_BELOW</option>
+    </field>
+    <field name="rating_color_light" type="list" default="green" label="PLG_SYSTEM_RATEDARK_RATING_COLOR_LIGHT" description="PLG_SYSTEM_RATEDARK_RATING_COLOR_DESC">
+    <option value="green">PLG_SYSTEM_RATEDARK_RATING_GREEN</option>
+    <option value="orange">PLG_SYSTEM_RATEDARK_RATING_ORANGE</option>
+    </field>
+    <field name="rating_color_dark" type="list" default="green" label="PLG_SYSTEM_RATEDARK_RATING_COLOR_DARK" description="PLG_SYSTEM_RATEDARK_RATING_COLOR_DESC">
+    <option value="green">PLG_SYSTEM_RATEDARK_RATING_GREEN</option>
+    <option value="orange">PLG_SYSTEM_RATEDARK_RATING_ORANGE</option>
+    </field>
+  </fieldset>
+</fields></config>
   <updateservers>
     <server type="extension" priority="1" name="RateDark — System - Dark Mode updates">https://raw.githubusercontent.com/TommiLin/RateDark-Joomla-Dark-Mode-Plugin/main/updates.xml</server>
   </updateservers>
